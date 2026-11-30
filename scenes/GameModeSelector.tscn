@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://n1sbrh2rgvqq"]
+
+[node name="GameModeSelector" type="Control" unique_id=1452562021]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=693187840]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer" unique_id=2144165937]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 100
+theme_override_constants/v_separation = 100
+columns = 2
+
+[node name="Button" type="Button" parent="MarginContainer/GridContainer" unique_id=1500880931]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "Expedition"
+
+[node name="Button2" type="Button" parent="MarginContainer/GridContainer" unique_id=1110522954]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "Box"
+
+[node name="Button3" type="Button" parent="MarginContainer/GridContainer" unique_id=1989874367]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "Bag"
+
+[node name="Button4" type="Button" parent="MarginContainer/GridContainer" unique_id=1684887653]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "Options
+"
