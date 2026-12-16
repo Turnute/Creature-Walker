@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b70m55ies30ka"]
+
+[ext_resource type="Script" uid="uid://b3ngs1lvfi4ch" path="res://scripts/expedition.gd" id="1_7ay5w"]
+
+[node name="Expedition" type="Control" unique_id=805327310]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7ay5w")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=764657282]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer" unique_id=280421106]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+columns = 4
