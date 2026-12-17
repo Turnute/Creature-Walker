@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7ay5w")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=764657282]
+[node name="margin" type="MarginContainer" parent="." unique_id=764657282]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,7 +23,7 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="GridContainer" type="GridContainer" parent="MarginContainer" unique_id=280421106]
+[node name="grid" type="GridContainer" parent="margin" unique_id=280421106]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4

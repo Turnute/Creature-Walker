@@ -1,6 +1,6 @@
 extends Control
 
-@onready var _grid : GridContainer = $MarginContainer/GridContainer
+@onready var _grid : GridContainer = $margin/grid
 @export var _grid_size : Vector2i = Vector2i(6,4) # ROW, COLUMN
 var _buttons : Array[Button]
 var _player_position: Vector2i = Vector2i.ZERO
