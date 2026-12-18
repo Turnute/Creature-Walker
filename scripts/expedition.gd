@@ -46,6 +46,7 @@ func _on_cell_pressed(btn: Button) -> void:
 
 ## Converts a flat index to (row, column).
 func _index_to_cell(index : int) -> Vector2i:
+	@warning_ignore("integer_division")
 	var row: int = index / _grid_size.y
 	var column: int = index % _grid_size.y
 	
