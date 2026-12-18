@@ -1,5 +1,7 @@
 extends Control
 
+## Displays the active companion and walking counters.
+
 ## TEMPORARY: Preload all creature data resources into an array for easy swapping between them
 const CREATURES: Array[CreatureData] = [
 	preload("res://data/creatures/pigasus.tres"),
@@ -16,16 +18,15 @@ var companion_index := 0
 @onready var companion_image: TextureRect = $margin/column/companion
 @onready var step_label: Label = $margin/column/step_lbl
 @onready var watts_label: Label = $margin/column/watts_lbl
-@onready var step_btn: Button = $margin/column/addStep_btn
+@onready var step_btn: Button = $margin/column/add_step_btn ## TEMPORARY
 
 ## Gameplay variables
 var steps := 0
 var watts := 0
 
-## Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	step_btn.pressed.connect(_add_step)
-	_print_cmpt()
+	_update_counters()
 	$margin/column/change_companion_btn.pressed.connect(_change_companion)
 	_show_companion()
 
@@ -33,10 +34,10 @@ func _ready() -> void:
 func _add_step() -> void:
 	steps += 20
 	watts += 1
-	_print_cmpt()
+	_update_counters()
 
 ## TEMPORARY: Update the step and watts labels
-func _print_cmpt() -> void:
+func _update_counters() -> void:
 	step_label.text = "Step : %d" % steps
 	watts_label.text = "Watts : %d" % watts
 

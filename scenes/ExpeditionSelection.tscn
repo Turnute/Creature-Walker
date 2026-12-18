@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bsqcwkv7wvj72"]
+
+[node name="ExpeditionSelection" type="Control" unique_id=1418935210]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="margin" type="MarginContainer" parent="." unique_id=578651747]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="column" type="VBoxContainer" parent="margin" unique_id=1979220217]
+layout_mode = 2

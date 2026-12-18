@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ExpeditionData" format=3 uid="uid://b7h6cx16kj1vg"]
+
+[ext_resource type="Script" uid="uid://1jqkpa6fg30n" path="res://scripts/data/creature_data.gd" id="1_w6qik"]
+[ext_resource type="Script" uid="uid://cbfu5mf72qp53" path="res://scripts/data/expedition_data.gd" id="2_tkpb2"]
+
+[resource]
+script = ExtResource("2_tkpb2")
+id = "1"
+display_name = "TestLevel"
+description = "This is a test level"
+grid_size = Vector2i(6, 4)
+exit = Vector2i(5, 3)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://6p5omm48iijk"]
 
 [ext_resource type="Script" uid="uid://dn56ltticarrr" path="res://scripts/scene_manager.gd" id="1_elqb8"]
-[ext_resource type="PackedScene" uid="uid://kjjs8q74b8as" path="res://scenes/Compagnon.tscn" id="2_0bbpv"]
+[ext_resource type="PackedScene" uid="uid://kjjs8q74b8as" path="res://scenes/Companion.tscn" id="2_0bbpv"]
 [ext_resource type="PackedScene" uid="uid://n1sbrh2rgvqq" path="res://scenes/GameModeSelector.tscn" id="3_rarhs"]
 [ext_resource type="PackedScene" uid="uid://b70m55ies30ka" path="res://scenes/Expedition.tscn" id="4_rarhs"]
 
@@ -13,6 +13,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_elqb8")
-compagnon_scene = ExtResource("2_0bbpv")
+companion_scene = ExtResource("2_0bbpv")
 game_mode_scene = ExtResource("3_rarhs")
 expedition_scene = ExtResource("4_rarhs")

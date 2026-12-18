@@ -1,0 +1,41 @@
+class_name ExpeditionData
+extends Resource
+
+## This class represents the data for an expedition level. It is a Resource that can be saved as a .tres file and loaded into the game.
+
+## ID: Unique identifier for the level
+@export var id: String
+## Display name: Name of the level to be displayed in the UI
+@export var display_name: String
+## Description of the level
+@export var description: String
+## Non-negative encounter weights, normalized into probabilities
+@export var bestiary: Dictionary[CreatureData, float]
+## Grid dimensions: x = rows, y = columns
+@export var grid_size: Vector2i
+## location of walls within the grid
+@export var walls: Array[Vector2i]
+## Location of creature encounter tiles
+@export var creature_tiles: Array[Vector2i]
+## Location of item encounter tiles
+@export var item_tiles: Array[Vector2i]
+## Location of keys (exit will be left unlocked if empty)
+@export var keys: Array[Vector2i]
+## Location of player starting position
+@export var player_start: Vector2i
+## Location of exit
+@export var exit: Vector2i
+
+## Returns a normalized spawn rate of a given creature within the level
+func get_spawn_rate(creature: CreatureData) -> float:
+	if not bestiary.has(creature) and bestiary.get(creature) != 0.0:
+		return 0.0
+	
+	var total : float = 0.0
+	for rate in bestiary.values():
+		total += rate
+	
+	if total <= 0.0:
+		return 0.0
+
+	return bestiary.get(creature) / total
