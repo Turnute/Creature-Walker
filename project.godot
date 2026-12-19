@@ -18,6 +18,10 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/image="uid://dce46c61xyvwj"
 config/icon="uid://dce46c61xyvwj"
 
+[autoload]
+
+GameState="*uid://ck5ld10185pn7"
+
 [display]
 
 window/size/viewport_width=360
