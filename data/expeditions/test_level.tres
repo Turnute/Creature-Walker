@@ -9,4 +9,5 @@ id = "1"
 display_name = "TestLevel"
 description = "This is a test level"
 grid_size = Vector2i(6, 4)
+keys = Array[Vector2i]([Vector2i(3, 2)])
 exit = Vector2i(5, 3)

@@ -1,8 +1,8 @@
 extends Control
 
-## This script manages the expedition grid where the player can move around.
+## Manages the expedition grid, player movement and exploration.
 
-## Signals
+## Emitted when the player reaches the unlocked exit.
 signal expedition_finished
 
 ## Minimum grid size to ensure the game is playable.
@@ -10,20 +10,22 @@ const MIN_GRID_SIZE : Vector2i = Vector2i(4, 4)
 
 ## Grid container for the expedition cells
 @onready var _grid : GridContainer = $margin/grid
-## Corresponding expedition_data resource (default board will be generated if left empty)
+## Expedition configuration resource. Uses default values if not assigned.
 @export var _data : ExpeditionData = null
-## Grid size in terms of rows and columns. The grid will be created dynamically based on this size.
+## Grid dimensions (rows, columns).
 var _grid_size : Vector2i = Vector2i(4, 4) # ROW, COLUMN
 ## Array to hold the buttons representing each cell in the grid
 var _buttons : Array[Button]
 ## Player's current position in the grid
-var _player_position: Vector2i
+var _player_position: Vector2i = Vector2i.ZERO
 ## Exit position in the grid
-var _exit_position : Vector2i
+var _exit_position : Vector2i = _grid_size - Vector2i.ONE
 ## Cells revealed at least once, including adjacent cells.
 var _explored_cells: Array[Vector2i] = []
+## Maps key positions to their collection status.
+var _keys: Dictionary[Vector2i, bool]
 
-## Sets up the grid and connects button signals.
+## Initializes the expedition data and creates the grid buttons.
 func _ready() -> void:
 	_load_data(_data)
 	
@@ -40,12 +42,16 @@ func _ready() -> void:
 	
 	_refresh_grid()
 
-## Loads level settings and corrects invalid dimensions.
+## Loads expedition settings and corrects invalid grid dimensions
+## and starting positions.
 func _load_data(data : ExpeditionData) -> void :
 	if data != null:
 		_grid_size = data.grid_size
 		_player_position = data.player_start
-		_exit_position = _data.exit
+		_exit_position = data.exit
+		
+		for k in data.keys:
+			_keys.set(k, false)
 		
 		# Safety checks
 		if _grid_size.x < MIN_GRID_SIZE.x or _grid_size.y < MIN_GRID_SIZE.y:
@@ -58,27 +64,44 @@ func _load_data(data : ExpeditionData) -> void :
 			push_error("ERROR: exit position is out of bounds: " + str(_exit_position))
 			_exit_position = _grid_size - Vector2i.ONE
 
-## Returns true if the given position is out-of-bounds
+## Returns whether the given position is outside the grid.
 func _is_oob(pos : Vector2i) -> bool :
 	return pos.x >= _grid_size.x or pos.x < 0 or  pos.y >= _grid_size.y or pos.y < 0
 
-## Handles the event when a cell button is pressed. Updates the player's position if the cell is adjacent and refreshes the grid.
+## Handles cell selection and moves the player if allowed.
 func _on_cell_pressed(btn: Button) -> void:
 	var index : int = _buttons.find(btn)
 	var cell = _index_to_cell(index)
 	
-	if _is_adjacent_to_player(cell):
+	# Entering the selected cell
+	if _can_enter(cell):
 		_player_position = cell
 		_on_cell_entered(cell)
 		_refresh_grid()
+	else:
+		print("Can't go there!")
 
 	print("Location: ", cell.x, ", ", cell.y)
 	return
 
+## Handles cell interactions.
 func _on_cell_entered(cell : Vector2i) -> void :
-	if cell == _exit_position:
+	if _keys.has(cell) and not _keys[cell]:
+		_keys[cell] = true
+	
+	if cell == _exit_position and _is_exit_unlocked():
 		print("EXIT REACHED! YOU WIN!")
 		expedition_finished.emit()
+
+## Returns whether the player is allowed to enter the given cell.
+func _can_enter(cell : Vector2i) -> bool :
+	if not _is_adjacent_to_player(cell):
+		return false
+
+	if cell == _exit_position:
+		return _is_exit_unlocked()
+	
+	return true
 
 ## Converts a flat index to (row, column).
 func _index_to_cell(index : int) -> Vector2i:
@@ -87,6 +110,10 @@ func _index_to_cell(index : int) -> Vector2i:
 	var column: int = index % _grid_size.y
 	
 	return Vector2i(row, column)
+
+## Converts a cell position (x, y) to an index (x * _grid_size.y + y)
+func _cell_to_index(pos : Vector2i) -> int :
+	return pos.x * _grid_size.y + pos.y
 
 ## Formats coordinates starting at 1 for display.
 func _cell_to_text(cell : Vector2i) -> String:
@@ -111,7 +138,11 @@ func _refresh_grid() -> void:
 		if i == _cell_to_index(_player_position):
 			_buttons[i].text += "\n@"
 		if i == _cell_to_index(_exit_position):
-			_buttons[i].text += "\n[EXIT]"
+			if _is_exit_unlocked():
+				_buttons[i].text += "\n[🔓]"
+			else: _buttons[i].text += "\n[🔒]"
+		if _keys.has(cell) and not _keys[cell]:
+			_buttons[i].text += "\nK"
 		
 		# Exploration
 		var is_cell_visible: bool = cell == _player_position or _is_adjacent_to_player(cell)
@@ -128,6 +159,11 @@ func _refresh_grid() -> void:
 			_buttons[i].text = "?"
 			_buttons[i].modulate = Color.WHITE
 
-## Converts a cell position (x, y) to an index (x * _grid_size.y + y)
-func _cell_to_index(pos : Vector2i) -> int :
-	return pos.x * _grid_size.y + pos.y
+## Returns whether all required keys have been collected.
+## Returns true if no keys are required.
+func _is_exit_unlocked() -> bool:
+	for k in _keys:
+		if not _keys[k]:
+			return false
+
+	return true
