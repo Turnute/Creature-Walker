@@ -10,6 +10,8 @@ const MIN_GRID_SIZE : Vector2i = Vector2i(4, 4)
 
 ## Grid container for the expedition cells
 @onready var _grid : GridContainer = $margin/grid
+## Collected keys label
+@onready var _keys_label : Label = $keys_lbl
 ## Expedition configuration resource. Uses default values if not assigned.
 @export var _data : ExpeditionData = null
 ## Grid dimensions (rows, columns).
@@ -24,12 +26,21 @@ var _exit_position : Vector2i = _grid_size - Vector2i.ONE
 var _explored_cells: Array[Vector2i] = []
 ## Maps key positions to their collection status.
 var _keys: Dictionary[Vector2i, bool]
+## Walls separating adjacent grid cells.
+var _walls: Array[WallData]
+## Whether the player can see through walls
+var _xray_vision: bool = false
 
 ## Initializes the expedition data and creates the grid buttons.
 func _ready() -> void:
 	_load_data(_data)
 	
 	# SETTING UP THE GRID
+	_grid.draw.connect(_draw_walls)
+	_grid.sort_children.connect(_grid.queue_redraw)
+	_grid.add_theme_constant_override("h_separation", 8)
+	_grid.add_theme_constant_override("v_separation", 8)
+	
 	_grid.columns = _grid_size.y
 
 	for i in range(_grid_size.x):
@@ -46,9 +57,11 @@ func _ready() -> void:
 ## and starting positions.
 func _load_data(data : ExpeditionData) -> void :
 	if data != null:
+		_data = data
 		_grid_size = data.grid_size
 		_player_position = data.player_start
 		_exit_position = data.exit
+		_walls = data.walls
 		
 		for k in data.keys:
 			_keys.set(k, false)
@@ -98,6 +111,9 @@ func _can_enter(cell : Vector2i) -> bool :
 	if not _is_adjacent_to_player(cell):
 		return false
 
+	if _has_wall(_player_position, cell):
+		return false
+
 	if cell == _exit_position:
 		return _is_exit_unlocked()
 	
@@ -133,7 +149,9 @@ func _refresh_grid() -> void:
 		var cell : Vector2i = _index_to_cell(i)
 		
 		# Text
-		_buttons[i].text = _cell_to_text(cell)
+		if GameState.debug :
+			_buttons[i].text = _cell_to_text(cell)
+		else : _buttons[i].text = ""
 		# Special tiles indicators
 		if i == _cell_to_index(_player_position):
 			_buttons[i].text += "\n@"
@@ -142,10 +160,12 @@ func _refresh_grid() -> void:
 				_buttons[i].text += "\n[🔓]"
 			else: _buttons[i].text += "\n[🔒]"
 		if _keys.has(cell) and not _keys[cell]:
-			_buttons[i].text += "\nK"
+			_buttons[i].text += "\n🔑"
 		
 		# Exploration
 		var is_cell_visible: bool = cell == _player_position or _is_adjacent_to_player(cell)
+		if not _xray_vision:
+			is_cell_visible = is_cell_visible and not _has_wall(_player_position, cell)
 
 		if is_cell_visible and not _explored_cells.has(cell):
 			_explored_cells.append(cell)
@@ -158,6 +178,14 @@ func _refresh_grid() -> void:
 		else:
 			_buttons[i].text = "?"
 			_buttons[i].modulate = Color.WHITE
+	
+	_update_key_counter()
+	_grid.queue_redraw()
+
+## Updates the number of collected keys in the UI
+func _update_key_counter() -> void:
+	var collected: int = _keys.values().count(true)
+	_keys_label.text = "🔑 : %d/%d" % [collected, _keys.size()]
 
 ## Returns whether all required keys have been collected.
 ## Returns true if no keys are required.
@@ -167,3 +195,59 @@ func _is_exit_unlocked() -> bool:
 			return false
 
 	return true
+
+## Checks whether a wall exists in between two cells, in any order
+func _has_wall(c1, c2 : Vector2i) -> bool:
+	for w in _walls:
+		if w.has(c1, c2):
+			return true
+	return false
+
+## Draws discovered walls in the grid's local coordinates.
+func _draw_walls() -> void:
+	var half_h_gap: float = _grid.get_theme_constant("h_separation") / 2.0
+	var half_v_gap: float = _grid.get_theme_constant("v_separation") / 2.0
+	
+	for w in _walls:
+		if w == null:
+			continue
+		
+		var a : Vector2i = w.cell_a
+		var b : Vector2i = w.cell_b
+		
+		if _is_oob(a) or _is_oob(b):
+			continue
+		if abs(a.x - b.x) + abs(a.y - b.y) != 1:
+			continue
+		if not _explored_cells.has(a) and not _explored_cells.has(b):
+			continue
+		
+		var rect_a: Rect2 = _buttons[_cell_to_index(a)].get_rect()
+		var rect_b: Rect2 = _buttons[_cell_to_index(b)].get_rect()
+		var start: Vector2
+		var end: Vector2
+
+		if a.x == b.x:
+			# Same row: vertical wall between the buttons.
+			var x: float = (
+				minf(rect_a.end.x, rect_b.end.x)
+				+ maxf(rect_a.position.x, rect_b.position.x)
+			) / 2.0
+			start = Vector2(x, rect_a.position.y - half_v_gap)
+			end = Vector2(x, rect_a.end.y + half_v_gap)
+		else:
+			# Same column: horizontal wall between the buttons.
+			var y: float = (
+				minf(rect_a.end.y, rect_b.end.y)
+				+ maxf(rect_a.position.y, rect_b.position.y)
+			) / 2.0
+			start = Vector2(rect_a.position.x - half_h_gap, y)
+			end = Vector2(rect_a.end.x + half_h_gap, y)
+
+		var nearby: bool = (
+			a == _player_position or b == _player_position
+			or _is_adjacent_to_player(a) or _is_adjacent_to_player(b)
+		)
+		var color: Color = Color.WHITE if nearby else Color.GRAY
+
+		_grid.draw_line(start, end, color, 2.0)

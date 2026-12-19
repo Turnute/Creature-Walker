@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://1jqkpa6fg30n" path="res://scripts/data/creature_data.gd" id="1_w6qik"]
 [ext_resource type="Script" uid="uid://cbfu5mf72qp53" path="res://scripts/data/expedition_data.gd" id="2_tkpb2"]
+[ext_resource type="Script" uid="uid://bo7max4d5pa81" path="res://scripts/data/wall_data.gd" id="3_tkpb2"]
+
+[sub_resource type="Resource" id="Resource_4q2yd"]
+script = ExtResource("3_tkpb2")
+cell_b = Vector2i(1, 0)
+metadata/_custom_type_script = "uid://bo7max4d5pa81"
 
 [resource]
 script = ExtResource("2_tkpb2")
@@ -9,5 +15,6 @@ id = "1"
 display_name = "TestLevel"
 description = "This is a test level"
 grid_size = Vector2i(6, 4)
+walls = Array[ExtResource("3_tkpb2")]([SubResource("Resource_4q2yd")])
 keys = Array[Vector2i]([Vector2i(3, 2)])
 exit = Vector2i(5, 3)

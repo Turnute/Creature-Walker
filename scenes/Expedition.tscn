@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b70m55ies30ka"]
 
 [ext_resource type="Script" uid="uid://b3ngs1lvfi4ch" path="res://scripts/expedition.gd" id="1_7ay5w"]
-[ext_resource type="Resource" uid="uid://b7h6cx16kj1vg" path="res://data/expeditions/test_level.tres" id="2_4q2yd"]
+[ext_resource type="Resource" uid="uid://b7yjxuc3pehyk" path="res://data/expeditions/test_level_labyrinthe.tres" id="2_4q2yd"]
 
 [node name="Expedition" type="Control" unique_id=805327310]
 layout_mode = 3
@@ -30,3 +30,14 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 columns = 4
+
+[node name="keys_lbl" type="Label" parent="." unique_id=259967662]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+horizontal_alignment = 2
+vertical_alignment = 1

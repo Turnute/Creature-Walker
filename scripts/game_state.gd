@@ -9,6 +9,9 @@ var watts: int = 0
 ## Index of the selected companion.
 var companion_index: int = 0
 
+## Debug Mode
+var debug : bool = false
+
 func _ready() -> void:
 	_load_game()
 

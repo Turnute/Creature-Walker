@@ -13,8 +13,8 @@ extends Resource
 @export var bestiary: Dictionary[CreatureData, float]
 ## Grid dimensions: x = rows, y = columns
 @export var grid_size: Vector2i
-## location of walls within the grid
-@export var walls: Array[Vector2i]
+## Walls separating adjacent grid cells.
+@export var walls: Array[WallData] = []
 ## Location of creature encounter tiles
 @export var creature_tiles: Array[Vector2i]
 ## Location of item encounter tiles
