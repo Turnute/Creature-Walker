@@ -34,6 +34,10 @@ func _load_scene(scene: PackedScene) -> void:
 		active_node.expedition_requested.connect(
 			_load_scene.bind(expedition_scene)
 		)
+	if scene == expedition_scene:
+		active_node.expedition_finished.connect(
+			_load_scene.bind(companion_scene)
+		)
 
 	add_child(active_node)
 

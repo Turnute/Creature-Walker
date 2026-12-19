@@ -2,6 +2,10 @@ extends Control
 
 ## This script manages the expedition grid where the player can move around.
 
+## Signals
+signal expedition_finished
+
+## Minimum grid size to ensure the game is playable.
 const MIN_GRID_SIZE : Vector2i = Vector2i(4, 4)
 
 ## Grid container for the expedition cells
@@ -14,6 +18,8 @@ var _grid_size : Vector2i = Vector2i(4, 4) # ROW, COLUMN
 var _buttons : Array[Button]
 ## Player's current position in the grid
 var _player_position: Vector2i
+## Exit position in the grid
+var _exit_position : Vector2i
 ## Cells revealed at least once, including adjacent cells.
 var _explored_cells: Array[Vector2i] = []
 
@@ -39,14 +45,22 @@ func _load_data(data : ExpeditionData) -> void :
 	if data != null:
 		_grid_size = data.grid_size
 		_player_position = data.player_start
+		_exit_position = _data.exit
 		
 		# Safety checks
 		if _grid_size.x < MIN_GRID_SIZE.x or _grid_size.y < MIN_GRID_SIZE.y:
 			push_error("ERROR: grid size is " + str(_grid_size) + ", should be more than " + str(MIN_GRID_SIZE))
 			_grid_size = MIN_GRID_SIZE
-		if _player_position.x >= _grid_size.x or _player_position.x < 0 or  _player_position.y >= _grid_size.y or _player_position.y < 0:
+		if _is_oob(_player_position):
 			push_error("ERROR: player starting position is out of bounds: " + str(_player_position))
 			_player_position = Vector2i(0,0)
+		if _is_oob(_exit_position):
+			push_error("ERROR: exit position is out of bounds: " + str(_exit_position))
+			_exit_position = _grid_size - Vector2i.ONE
+
+## Returns true if the given position is out-of-bounds
+func _is_oob(pos : Vector2i) -> bool :
+	return pos.x >= _grid_size.x or pos.x < 0 or  pos.y >= _grid_size.y or pos.y < 0
 
 ## Handles the event when a cell button is pressed. Updates the player's position if the cell is adjacent and refreshes the grid.
 func _on_cell_pressed(btn: Button) -> void:
@@ -55,10 +69,16 @@ func _on_cell_pressed(btn: Button) -> void:
 	
 	if _is_adjacent_to_player(cell):
 		_player_position = cell
+		_on_cell_entered(cell)
 		_refresh_grid()
 
 	print("Location: ", cell.x, ", ", cell.y)
 	return
+
+func _on_cell_entered(cell : Vector2i) -> void :
+	if cell == _exit_position:
+		print("EXIT REACHED! YOU WIN!")
+		expedition_finished.emit()
 
 ## Converts a flat index to (row, column).
 func _index_to_cell(index : int) -> Vector2i:
@@ -87,9 +107,12 @@ func _refresh_grid() -> void:
 		
 		# Text
 		_buttons[i].text = _cell_to_text(cell)
-		if i == _player_position.x * _grid_size.y + _player_position.y:
+		# Special tiles indicators
+		if i == _cell_to_index(_player_position):
 			_buttons[i].text += "\n@"
-			
+		if i == _cell_to_index(_exit_position):
+			_buttons[i].text += "\n[EXIT]"
+		
 		# Exploration
 		var is_cell_visible: bool = cell == _player_position or _is_adjacent_to_player(cell)
 
@@ -104,3 +127,7 @@ func _refresh_grid() -> void:
 		else:
 			_buttons[i].text = "?"
 			_buttons[i].modulate = Color.WHITE
+
+## Converts a cell position (x, y) to an index (x * _grid_size.y + y)
+func _cell_to_index(pos : Vector2i) -> int :
+	return pos.x * _grid_size.y + pos.y
