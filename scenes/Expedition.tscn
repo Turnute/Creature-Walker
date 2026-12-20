@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b3ngs1lvfi4ch" path="res://scripts/expedition.gd" id="1_7ay5w"]
 [ext_resource type="Resource" uid="uid://b7yjxuc3pehyk" path="res://data/expeditions/test_level_labyrinthe.tres" id="2_4q2yd"]
+[ext_resource type="PackedScene" uid="uid://cyybpuskr1ux6" path="res://scenes/ItemSearchPopup.tscn" id="3_c0b4t"]
 
 [node name="Expedition" type="Control" unique_id=805327310]
 layout_mode = 3
@@ -12,6 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7ay5w")
 _data = ExtResource("2_4q2yd")
+item_search_scene = ExtResource("3_c0b4t")
 
 [node name="margin" type="MarginContainer" parent="." unique_id=764657282]
 layout_mode = 1

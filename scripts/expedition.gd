@@ -16,6 +16,10 @@ const MIN_GRID_SIZE : Vector2i = Vector2i(4, 4)
 @onready var _keys_label : Label = $keys_lbl
 ## Expedition configuration resource. Uses default values if not assigned.
 @export var _data : ExpeditionData = null
+## Scene displayed when an item tile is entered.
+@export var item_search_scene: PackedScene
+## Currently opened item-search popup.
+var _item_popup: ItemSearchPopup = null
 ## Grid dimensions (rows, columns).
 var _grid_size : Vector2i = Vector2i(4, 4) # ROW, COLUMN
 ## Array to hold the buttons representing each cell in the grid
@@ -38,6 +42,7 @@ var _xray_vision: bool = false
 ## Initializes the expedition data and creates the grid buttons.
 func _ready() -> void:
 	_load_data(_data)
+	entered_item_tile.connect(_open_item_popup)
 	
 	# SETTING UP THE GRID
 	_grid.draw.connect(_draw_walls)
@@ -123,6 +128,7 @@ func _on_cell_entered(cell : Vector2i) -> void :
 	if _item_tiles.has(cell) and not _item_tiles[cell]:
 		_item_tiles[cell] = true
 		entered_item_tile.emit()
+		return
 	
 	if cell == _exit_position and _is_exit_unlocked():
 		print("EXIT REACHED! YOU WIN!")
@@ -130,6 +136,9 @@ func _on_cell_entered(cell : Vector2i) -> void :
 
 ## Returns whether the player is allowed to enter the given cell.
 func _can_enter(cell : Vector2i) -> bool :
+	if _item_popup != null:
+		return false
+	
 	if not _is_adjacent_to_player(cell):
 		return false
 
@@ -275,3 +284,29 @@ func _draw_walls() -> void:
 		var color: Color = Color.WHITE if nearby else Color.GRAY
 
 		_grid.draw_line(start, end, color, 2.0)
+
+## Opens the minigame over the current expedition.
+func _open_item_popup() -> void:
+	if _item_popup != null:
+		return
+
+	if item_search_scene == null:
+		push_error("No item-search scene assigned.")
+		return
+
+	_item_popup = item_search_scene.instantiate() as ItemSearchPopup
+	_item_popup.finished.connect(
+		_on_item_popup_finished.bind(_player_position)
+	)
+	add_child(_item_popup)
+
+## Resolves the tile and resumes the expedition.
+func _on_item_popup_finished(found: bool, cell: Vector2i) -> void:
+	_item_popup.queue_free()
+	_item_popup = null
+
+	_refresh_grid()
+	print("Item found: ", found)
+
+	# Resume other interactions on this cell.
+	_on_cell_entered(cell)

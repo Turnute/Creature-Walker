@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ctp1i74ub3274"]
+
+[ext_resource type="Texture2D" uid="uid://by8ko7jd8s5aa" path="res://sprites/chests/chest_closed.png" id="1_cjixx"]
+
+[node name="Chest" type="Button" unique_id=1616239788]
+custom_minimum_size = Vector2(80, 80)
+flat = true
+
+[node name="visual" type="TextureRect" parent="." unique_id=686966750]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_cjixx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="animations" type="AnimationPlayer" parent="." unique_id=2094262721]
+root_node = NodePath("../visual")

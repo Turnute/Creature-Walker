@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cyybpuskr1ux6"]
+
+[ext_resource type="Script" uid="uid://dh34evjns51me" path="res://scripts/item_search_popup.gd" id="1_rt2p2"]
+[ext_resource type="PackedScene" uid="uid://ctp1i74ub3274" path="res://scenes/Chest.tscn" id="2_tk0bn"]
+
+[node name="ItemSearchPopup" type="Control" unique_id=1222589162]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rt2p2")
+
+[node name="shade" type="ColorRect" parent="." unique_id=1449565845]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.48235294)
+
+[node name="center" type="CenterContainer" parent="." unique_id=118420138]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="panel" type="PanelContainer" parent="center" unique_id=1079132089]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="margin" type="MarginContainer" parent="center/panel" unique_id=1883970604]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="content" type="VBoxContainer" parent="center/panel/margin" unique_id=1466442408]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="chests" type="GridContainer" parent="center/panel/margin/content" unique_id=1621250069]
+layout_mode = 2
+size_flags_horizontal = 4
+columns = 3
+
+[node name="chest_0" parent="center/panel/margin/content/chests" unique_id=1616239788 instance=ExtResource("2_tk0bn")]
+layout_mode = 2
+
+[node name="chest_1" parent="center/panel/margin/content/chests" unique_id=1408303561 instance=ExtResource("2_tk0bn")]
+layout_mode = 2
+
+[node name="chest_2" parent="center/panel/margin/content/chests" unique_id=1391625281 instance=ExtResource("2_tk0bn")]
+layout_mode = 2
+
+[node name="chest_3" parent="center/panel/margin/content/chests" unique_id=389452449 instance=ExtResource("2_tk0bn")]
+layout_mode = 2
+
+[node name="chest_4" parent="center/panel/margin/content/chests" unique_id=1474489089 instance=ExtResource("2_tk0bn")]
+layout_mode = 2
+
+[node name="chest_5" parent="center/panel/margin/content/chests" unique_id=750468845 instance=ExtResource("2_tk0bn")]
+layout_mode = 2
+
+[node name="message" type="Label" parent="center/panel/margin/content" unique_id=132609883]
+layout_mode = 2
+text = "Choose a chest."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="close_btn" type="Button" parent="center/panel/margin/content" unique_id=1560107737]
+layout_mode = 2
+text = "Close (test)"
