@@ -20,7 +20,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.48235294)
+color = Color(0, 0, 0, 0.61960787)
 
 [node name="center" type="CenterContainer" parent="." unique_id=118420138]
 layout_mode = 1
@@ -70,6 +70,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="message" type="Label" parent="center/panel/margin/content" unique_id=132609883]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 text = "Choose a chest."
 vertical_alignment = 1

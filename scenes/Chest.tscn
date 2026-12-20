@@ -1,10 +1,72 @@
 [gd_scene format=3 uid="uid://ctp1i74ub3274"]
 
 [ext_resource type="Texture2D" uid="uid://by8ko7jd8s5aa" path="res://sprites/chests/chest_closed.png" id="1_cjixx"]
+[ext_resource type="Script" uid="uid://ov13v6ce0abq" path="res://scripts/chest.gd" id="1_s2tek"]
+[ext_resource type="Texture2D" uid="uid://dekbx0xuo0b5h" path="res://sprites/chests/chest_empty.png" id="2_psq76"]
+[ext_resource type="Texture2D" uid="uid://dqkj7vtjurrua" path="res://sprites/chests/chest_found.png" id="3_vpyr1"]
+[ext_resource type="Texture2D" uid="uid://dnlnyo8mq5e5j" path="res://sprites/chests/chest_relieved.png" id="5_uw0c0"]
+[ext_resource type="Texture2D" uid="uid://v38rmuuxdr6y" path="res://sprites/chests/chest_stressed.png" id="6_neeqk"]
+
+[sub_resource type="Animation" id="Animation_v84rw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_cjixx")]
+}
+
+[sub_resource type="Animation" id="Animation_matvi"]
+resource_name = "relieved"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("5_uw0c0"), ExtResource("1_cjixx")]
+}
+
+[sub_resource type="Animation" id="Animation_hwqxr"]
+resource_name = "stress"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("6_neeqk"), ExtResource("1_cjixx")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4p6wi"]
+_data = {
+&"RESET": SubResource("Animation_v84rw"),
+&"relieved": SubResource("Animation_matvi"),
+&"stress": SubResource("Animation_hwqxr")
+}
 
 [node name="Chest" type="Button" unique_id=1616239788]
 custom_minimum_size = Vector2(80, 80)
 flat = true
+script = ExtResource("1_s2tek")
+empty_texture = ExtResource("2_psq76")
+found_texture = ExtResource("3_vpyr1")
 
 [node name="visual" type="TextureRect" parent="." unique_id=686966750]
 layout_mode = 1
@@ -20,3 +82,4 @@ stretch_mode = 5
 
 [node name="animations" type="AnimationPlayer" parent="." unique_id=2094262721]
 root_node = NodePath("../visual")
+libraries/ = SubResource("AnimationLibrary_4p6wi")
