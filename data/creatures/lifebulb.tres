@@ -9,3 +9,4 @@ id = "lifebulb"
 display_name = "Lifebulb"
 creature_type = 1
 portrait = ExtResource("1_2a60v")
+icon = ExtResource("1_2a60v")

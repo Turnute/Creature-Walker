@@ -26,6 +26,8 @@ const ADVANTAGES = {
 @export var creature_type: Type = Type.COMMON
 ## Portrait: The image representing the creature in the UI
 @export var portrait: Texture2D
+## Icon: The icon representing the creature in the UI
+@export var icon: Texture2D
 
 ## Returns the display name of the creature's type.
 func get_type_name() -> String:

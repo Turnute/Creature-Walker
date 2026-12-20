@@ -25,6 +25,10 @@ extends Resource
 @export var player_start: Vector2i
 ## Location of exit
 @export var exit: Vector2i
+## Background texture for the banner
+@export var banner_texture: Texture2D
+## Background texture for the level
+@export var level_texture: Texture2D
 
 ## Returns a normalized spawn rate of a given creature within the level
 func get_spawn_rate(creature: CreatureData) -> float:

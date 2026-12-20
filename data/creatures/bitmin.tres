@@ -9,3 +9,4 @@ id = "bitmin"
 display_name = "Bitmin"
 creature_type = 2
 portrait = ExtResource("1_ajq0j")
+icon = ExtResource("1_ajq0j")

@@ -38,7 +38,6 @@ func _ready() -> void:
 	_close_button.text = "Continue"
 	_close_button.disabled = true
 	_close_button.pressed.connect(_on_close_pressed)
-	(_chests.get_child(0) as Chest).grab_focus()
 
 ## Handles a chest being pressed.
 func _on_chest_pressed(index : int) -> void:
@@ -47,22 +46,21 @@ func _on_chest_pressed(index : int) -> void:
 	if _item_found or chest.opened or _tries == MAX_TRIES:
 		return
 	
+	_tries += 1
+	if _tries == MAX_TRIES:
+		_message.text = "You lost!\nThe chests are running away..."
+	
 	var found: bool = index == _item_index
 	chest.open(found)
 	
-	if not found:
+	if not found and _tries != MAX_TRIES:
 		_message.text = EMPTY_MESSAGES.pick_random()
 		_play_reactions(index)
-		_tries += 1
-		if _tries == MAX_TRIES:
-			_message.text = "You lost!\nThe chests are running away..."
-			_close_button.disabled = false
-			_close_button.grab_focus()
 		return
-	
-	_item_found = true
-	_message.text = "You found... something!"
-	
+	if found:
+		_item_found = true
+		_message.text = "You found... something!"
+		
 	for child in _chests.get_children():
 		var other: Chest = child as Chest
 		other.react("")

@@ -8,3 +8,4 @@ script = ExtResource("1_iomk5")
 id = "pigeon"
 display_name = "Pigeon"
 portrait = ExtResource("1_35sg4")
+icon = ExtResource("1_35sg4")

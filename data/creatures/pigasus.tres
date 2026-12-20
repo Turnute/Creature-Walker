@@ -9,3 +9,4 @@ id = "pigasus"
 display_name = "Pigasus"
 creature_type = 0
 portrait = ExtResource("1_ipkhv")
+icon = ExtResource("1_ipkhv")
