@@ -4,6 +4,8 @@ extends Control
 
 ## Emitted when the player reaches the unlocked exit.
 signal expedition_finished
+## Emitted when the player steps into an item tile
+signal entered_item_tile
 
 ## Minimum grid size to ensure the game is playable.
 const MIN_GRID_SIZE : Vector2i = Vector2i(4, 4)
@@ -28,6 +30,8 @@ var _explored_cells: Array[Vector2i] = []
 var _keys: Dictionary[Vector2i, bool]
 ## Walls separating adjacent grid cells.
 var _walls: Array[WallData]
+## Maps item tiles positions to their collection status.
+var _item_tiles: Dictionary[Vector2i, bool]
 ## Whether the player can see through walls
 var _xray_vision: bool = false
 
@@ -63,8 +67,8 @@ func _load_data(data : ExpeditionData) -> void :
 		_exit_position = data.exit
 		_walls = data.walls
 		
-		for k in data.keys:
-			_keys.set(k, false)
+		_register_mapping(data.keys, _keys, "Keys")
+		_register_mapping(data.item_tiles, _item_tiles, "Item Tiles")
 		
 		# Safety checks
 		if _grid_size.x < MIN_GRID_SIZE.x or _grid_size.y < MIN_GRID_SIZE.y:
@@ -80,6 +84,20 @@ func _load_data(data : ExpeditionData) -> void :
 ## Returns whether the given position is outside the grid.
 func _is_oob(pos : Vector2i) -> bool :
 	return pos.x >= _grid_size.x or pos.x < 0 or  pos.y >= _grid_size.y or pos.y < 0
+
+## Maps in-bounds coordinates from source to target with an initial value of false. OOB coords are discarded.
+func _register_mapping(source : Array[Vector2i], target: Dictionary[Vector2i, bool], collection_name: String) -> void:
+	if source.is_empty():
+		return
+	
+	for obj in source:
+		if not _is_oob(obj):
+			target.set(obj, false)
+		else:
+			push_error(
+				"[%s] Item discarded during mapping: %s is out of bounds for grid of size %s."
+				% [collection_name, obj, _grid_size]
+			)
 
 ## Handles cell selection and moves the player if allowed.
 func _on_cell_pressed(btn: Button) -> void:
@@ -101,6 +119,10 @@ func _on_cell_pressed(btn: Button) -> void:
 func _on_cell_entered(cell : Vector2i) -> void :
 	if _keys.has(cell) and not _keys[cell]:
 		_keys[cell] = true
+	
+	if _item_tiles.has(cell) and not _item_tiles[cell]:
+		_item_tiles[cell] = true
+		entered_item_tile.emit()
 	
 	if cell == _exit_position and _is_exit_unlocked():
 		print("EXIT REACHED! YOU WIN!")
@@ -161,6 +183,8 @@ func _refresh_grid() -> void:
 			else: _buttons[i].text += "\n[🔒]"
 		if _keys.has(cell) and not _keys[cell]:
 			_buttons[i].text += "\n🔑"
+		if _item_tiles.has(cell) and not _item_tiles[cell]:
+			_buttons[i].text += "\n🪎"
 		
 		# Exploration
 		var is_cell_visible: bool = cell == _player_position or _is_adjacent_to_player(cell)
@@ -199,7 +223,7 @@ func _is_exit_unlocked() -> bool:
 ## Checks whether a wall exists in between two cells, in any order
 func _has_wall(c1, c2 : Vector2i) -> bool:
 	for w in _walls:
-		if w.has(c1, c2):
+		if w != null and w.has(c1, c2):
 			return true
 	return false
 

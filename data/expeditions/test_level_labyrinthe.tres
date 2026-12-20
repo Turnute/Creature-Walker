@@ -80,5 +80,6 @@ display_name = "Labyrinthe de test"
 description = "Carte fixe de test : trois cles, des impasses et une boucle. Toutes les cases restent accessibles."
 grid_size = Vector2i(6, 4)
 walls = Array[ExtResource("2_wall")]([SubResource("Wall_01"), SubResource("Wall_02"), SubResource("Wall_03"), SubResource("Wall_04"), SubResource("Wall_05"), SubResource("Wall_06"), SubResource("Wall_07"), SubResource("Wall_08"), SubResource("Wall_09"), SubResource("Wall_10"), SubResource("Wall_11"), SubResource("Wall_12"), SubResource("Wall_13"), SubResource("Wall_14")])
+item_tiles = Array[Vector2i]([Vector2i(0, 1)])
 keys = Array[Vector2i]([Vector2i(0, 3), Vector2i(1, 3), Vector2i(5, 1)])
 exit = Vector2i(5, 3)
