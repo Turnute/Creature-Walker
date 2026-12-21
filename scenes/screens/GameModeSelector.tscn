@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://n1sbrh2rgvqq"]
 
-[ext_resource type="Script" uid="uid://bb1fxhbtbtsfn" path="res://scripts/game_mode_selector.gd" id="1_fp3m2"]
+[ext_resource type="Script" uid="uid://bb1fxhbtbtsfn" path="res://scripts/screens/game_mode_selector.gd" id="1_fp3m2"]
 
 [node name="GameModeSelector" type="Control" unique_id=1452562021]
 layout_mode = 3

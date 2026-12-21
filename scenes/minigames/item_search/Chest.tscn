@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://ctp1i74ub3274"]
 
-[ext_resource type="Texture2D" uid="uid://by8ko7jd8s5aa" path="res://sprites/chests/chest_closed.png" id="1_cjixx"]
-[ext_resource type="Script" uid="uid://ov13v6ce0abq" path="res://scripts/chest.gd" id="1_s2tek"]
-[ext_resource type="Texture2D" uid="uid://dekbx0xuo0b5h" path="res://sprites/chests/chest_empty.png" id="2_psq76"]
-[ext_resource type="Texture2D" uid="uid://dqkj7vtjurrua" path="res://sprites/chests/chest_found.png" id="3_vpyr1"]
-[ext_resource type="Texture2D" uid="uid://dnlnyo8mq5e5j" path="res://sprites/chests/chest_relieved.png" id="5_uw0c0"]
-[ext_resource type="Texture2D" uid="uid://v38rmuuxdr6y" path="res://sprites/chests/chest_stressed.png" id="6_neeqk"]
+[ext_resource type="Script" uid="uid://ov13v6ce0abq" path="res://scripts/minigames/item_search/chest.gd" id="1_sijrs"]
+[ext_resource type="Texture2D" uid="uid://dekbx0xuo0b5h" path="res://sprites/chests/chest_empty.png" id="2_h7gok"]
+[ext_resource type="Texture2D" uid="uid://dqkj7vtjurrua" path="res://sprites/chests/chest_found.png" id="3_tkxgs"]
+[ext_resource type="Texture2D" uid="uid://by8ko7jd8s5aa" path="res://sprites/chests/chest_closed.png" id="4_4n5mg"]
+[ext_resource type="Texture2D" uid="uid://dnlnyo8mq5e5j" path="res://sprites/chests/chest_relieved.png" id="5_fvsda"]
+[ext_resource type="Texture2D" uid="uid://v38rmuuxdr6y" path="res://sprites/chests/chest_stressed.png" id="6_6f2ac"]
 
 [sub_resource type="Animation" id="Animation_v84rw"]
 length = 0.001
@@ -19,7 +19,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("1_cjixx")]
+"values": [ExtResource("4_4n5mg")]
 }
 
 [sub_resource type="Animation" id="Animation_matvi"]
@@ -35,7 +35,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ExtResource("5_uw0c0"), ExtResource("1_cjixx")]
+"values": [ExtResource("5_fvsda"), ExtResource("4_4n5mg")]
 }
 
 [sub_resource type="Animation" id="Animation_hwqxr"]
@@ -51,7 +51,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ExtResource("6_neeqk"), ExtResource("1_cjixx")]
+"values": [ExtResource("6_6f2ac"), ExtResource("4_4n5mg")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4p6wi"]
@@ -64,9 +64,9 @@ _data = {
 [node name="Chest" type="Button" unique_id=1616239788]
 custom_minimum_size = Vector2(80, 80)
 flat = true
-script = ExtResource("1_s2tek")
-empty_texture = ExtResource("2_psq76")
-found_texture = ExtResource("3_vpyr1")
+script = ExtResource("1_sijrs")
+empty_texture = ExtResource("2_h7gok")
+found_texture = ExtResource("3_tkxgs")
 
 [node name="visual" type="TextureRect" parent="." unique_id=686966750]
 layout_mode = 1
@@ -76,7 +76,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("1_cjixx")
+texture = ExtResource("4_4n5mg")
 expand_mode = 1
 stretch_mode = 5
 

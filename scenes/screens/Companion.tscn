@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://kjjs8q74b8as"]
 
-[ext_resource type="Script" uid="uid://ssbp6428083w" path="res://scripts/companion_scene.gd" id="1_d1pjk"]
+[ext_resource type="Script" uid="uid://ssbp6428083w" path="res://scripts/screens/companion_scene.gd" id="1_d1pjk"]
 [ext_resource type="Texture2D" uid="uid://ddd12iwoeaoo5" path="res://icon.svg" id="2_b6br5"]
 
 [node name="Main" type="Control" unique_id=1150729517]

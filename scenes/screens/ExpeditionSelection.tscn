@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bsqcwkv7wvj72"]
 
+[ext_resource type="Script" uid="uid://cqm5enryaaec2" path="res://scripts/screens/expedition_selection.gd" id="1_pqb5i"]
+
 [node name="ExpeditionSelection" type="Control" unique_id=1418935210]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_pqb5i")
 
 [node name="margin" type="MarginContainer" parent="." unique_id=578651747]
 layout_mode = 1

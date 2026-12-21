@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cpb5jo2agh7j0"]
+
+[ext_resource type="Script" uid="uid://ivksoi7uwhom" path="res://scripts/screens/storage.gd" id="1_0kpao"]
+
+[node name="Storage" type="Control" unique_id=388426068]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0kpao")

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dyyx36haubl4q"]
+
+[ext_resource type="Script" uid="uid://qf8omo08hs7n" path="res://scripts/popups/creature_details_popup.gd" id="1_an56q"]
+
+[node name="CreatureDetailsPopup" type="Control" unique_id=87425457]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_an56q")
