@@ -3,4 +3,49 @@
 [ext_resource type="Script" uid="uid://cklqhvcq8lrp" path="res://scripts/components/expedition_card.gd" id="1_yuqte"]
 
 [node name="ExpeditionCard" type="Button" unique_id=1730175049]
+custom_minimum_size = Vector2(0, 160)
 script = ExtResource("1_yuqte")
+
+[node name="background" type="TextureRect" parent="." unique_id=1038281980]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="margin" type="MarginContainer" parent="." unique_id=1718244436]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="content" type="VBoxContainer" parent="margin" unique_id=1371013648]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="name_lbl" type="Label" parent="margin/content" unique_id=1566263293]
+layout_mode = 2
+
+[node name="description_lbl" type="Label" parent="margin/content" unique_id=535208417]
+layout_mode = 2
+autowrap_mode = 3
+max_lines_visible = 2
+
+[node name="creatures" type="HBoxContainer" parent="margin/content" unique_id=1444353973]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="items" type="HBoxContainer" parent="margin/content" unique_id=806309897]
+layout_mode = 2
+mouse_filter = 2
