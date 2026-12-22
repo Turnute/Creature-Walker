@@ -39,6 +39,9 @@ var _item_tiles: Dictionary[Vector2i, bool]
 ## Whether the player can see through walls
 var _xray_vision: bool = false
 
+var _bestiary: Dictionary[CreatureData, float]
+var _items: Dictionary[ItemData, float]
+
 ## Initializes the expedition data and creates the grid buttons.
 func _ready() -> void:
 	_load_data(_data)
@@ -71,6 +74,12 @@ func _load_data(data : ExpeditionData) -> void :
 		_player_position = data.player_start
 		_exit_position = data.exit
 		_walls = data.walls
+		
+		_bestiary.assign(data.get_normalized_rates(data.bestiary))
+		_items.assign(data.get_normalized_rates(data.items))
+		
+		print(str(_bestiary))
+		print(str(_items))
 		
 		_register_mapping(data.keys, _keys, "Keys")
 		_register_mapping(data.item_tiles, _item_tiles, "Item Tiles")

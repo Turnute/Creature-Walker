@@ -45,3 +45,20 @@ func get_spawn_rate(creature: CreatureData) -> float:
 		return 0.0
 
 	return bestiary.get(creature) / total
+
+## Returns a dictionary with normalized weights.
+func get_normalized_rates(dictionary: Dictionary) -> Dictionary:
+	var total: float = 0.0
+
+	for rate in dictionary.values():
+		total += rate
+
+	var res: Dictionary = dictionary.duplicate()
+
+	for item in res.keys():
+		if total > 0.0:
+			res[item] = dictionary[item] / total
+		else:
+			res[item] = 0.0
+
+	return res
