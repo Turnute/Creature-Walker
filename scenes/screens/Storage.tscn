@@ -10,3 +10,44 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0kpao")
+
+[node name="margin" type="MarginContainer" parent="." unique_id=262857540]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="column" type="VBoxContainer" parent="margin" unique_id=1749453405]
+layout_mode = 2
+
+[node name="box_title" type="Label" parent="margin/column" unique_id=1096269633]
+layout_mode = 2
+text = "Box 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="box_area" type="CenterContainer" parent="margin/column" unique_id=1184543445]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="creatures_grid" type="GridContainer" parent="margin/column/box_area" unique_id=1587936882]
+layout_mode = 2
+columns = 4
+
+[node name="team_row" type="HBoxContainer" parent="margin/column" unique_id=2144944967]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="team_label" type="Label" parent="margin/column/team_row" unique_id=1397226516]
+layout_mode = 2
+text = "Active Team"
+
+[node name="team_slots" type="HBoxContainer" parent="margin/column/team_row" unique_id=1867769761]
+layout_mode = 2
+
+[node name="validate_btn" type="Button" parent="margin/column" unique_id=1206302028]
+layout_mode = 2
+text = "Validate"

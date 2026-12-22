@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://1jqkpa6fg30n" path="res://scripts/data/creature_data.gd" id="1_w6qik"]
 [ext_resource type="Resource" uid="uid://dcd5n40w8ldu" path="res://data/creatures/pigeon.tres" id="2_dbbs3"]
 [ext_resource type="Script" uid="uid://cbfu5mf72qp53" path="res://scripts/data/expedition_data.gd" id="2_tkpb2"]
+[ext_resource type="Script" uid="uid://bq2q8btk5yme5" path="res://scripts/data/item_data.gd" id="3_85w50"]
 [ext_resource type="Script" uid="uid://bo7max4d5pa81" path="res://scripts/data/wall_data.gd" id="3_tkpb2"]
 
 [sub_resource type="Resource" id="Resource_4q2yd"]
