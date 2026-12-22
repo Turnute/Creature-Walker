@@ -8,7 +8,7 @@ extends Resource
 ## Display name: Name of the level to be displayed in the UI
 @export var display_name: String
 ## Description of the level
-@export var description: String
+@export_multiline var description: String
 ## Non-negative encounter weights, normalized into probabilities
 @export var bestiary: Dictionary[CreatureData, float]
 ## Grid dimensions: x = rows, y = columns
