@@ -41,7 +41,7 @@ func _load_scene(scene: PackedScene, data: ExpeditionData = null) -> void:
 		active_node.options_requested.connect(_load_scene.bind(options_scene))
 	if scene == expedition_selection_scene:
 		active_node.expedition_selected.connect(_load_expedition)
-		active_node.back_requested.connect(_load_scene.bind(companion_scene))
+		active_node.back_requested.connect(_load_scene.bind(game_mode_scene))
 
 	if scene == expedition_scene:
 		if data != null:
