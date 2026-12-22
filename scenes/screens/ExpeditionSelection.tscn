@@ -29,6 +29,13 @@ theme_override_constants/margin_right = 16
 [node name="column" type="VBoxContainer" parent="margin" unique_id=1979220217]
 layout_mode = 2
 
+[node name="back_btn" type="Button" parent="margin/column" unique_id=1808768553]
+custom_minimum_size = Vector2(100, 50)
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Back"
+
 [node name="scroll" type="ScrollContainer" parent="margin/column" unique_id=1532116788]
 layout_mode = 2
 size_flags_vertical = 3

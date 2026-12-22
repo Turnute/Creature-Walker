@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://kjjs8q74b8as" path="res://scenes/screens/Companion.tscn" id="2_0bbpv"]
 [ext_resource type="PackedScene" uid="uid://n1sbrh2rgvqq" path="res://scenes/screens/GameModeSelector.tscn" id="3_rarhs"]
 [ext_resource type="PackedScene" uid="uid://b70m55ies30ka" path="res://scenes/screens/Expedition.tscn" id="4_rarhs"]
+[ext_resource type="PackedScene" uid="uid://bsqcwkv7wvj72" path="res://scenes/screens/ExpeditionSelection.tscn" id="5_tbgi4"]
 
 [node name="Main" type="Control" unique_id=913944705]
 layout_mode = 3
@@ -16,3 +17,4 @@ script = ExtResource("1_elqb8")
 companion_scene = ExtResource("2_0bbpv")
 game_mode_scene = ExtResource("3_rarhs")
 expedition_scene = ExtResource("4_rarhs")
+expedition_selection_scene = ExtResource("5_tbgi4")

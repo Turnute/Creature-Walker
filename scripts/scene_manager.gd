@@ -7,6 +7,7 @@ extends Control
 @export var companion_scene: PackedScene
 @export var game_mode_scene: PackedScene
 @export var expedition_scene: PackedScene
+@export var expedition_selection_scene: PackedScene
 
 ## Variables to keep track of the currently active scene and node
 var active_scene: PackedScene
@@ -23,7 +24,7 @@ func _ready() -> void:
 	_load_scene(companion_scene)
 
 ## Loads the specified scene by freeing the current active node (if any), instantiating the new scene, and adding it as a child to the current node.
-func _load_scene(scene: PackedScene) -> void:
+func _load_scene(scene: PackedScene, data: ExpeditionData = null) -> void:
 	if active_node != null:
 		active_node.queue_free()
 
@@ -32,9 +33,16 @@ func _load_scene(scene: PackedScene) -> void:
 
 	if scene == game_mode_scene:
 		active_node.expedition_requested.connect(
-			_load_scene.bind(expedition_scene)
+			_load_scene.bind(expedition_selection_scene)
 		)
+	if scene == expedition_selection_scene:
+		active_node.expedition_selected.connect(_load_expedition)
+		active_node.back_requested.connect(_load_scene.bind(companion_scene))
+
 	if scene == expedition_scene:
+		if data != null:
+			active_node.set("_data", data)
+
 		active_node.expedition_finished.connect(
 			_load_scene.bind(companion_scene)
 		)
@@ -74,3 +82,7 @@ func _handle_swipe(swipe: Vector2) -> void:
 	elif swipe.x != 0 and sign(swipe.x) == -1*sign(_last_swipe_direction) and active_scene == game_mode_scene:
 		_load_scene(companion_scene)
 		_last_swipe_direction = 0
+
+## TODO
+func _load_expedition(data: ExpeditionData):
+	_load_scene(expedition_scene, data)
