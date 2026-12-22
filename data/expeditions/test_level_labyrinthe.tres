@@ -5,6 +5,8 @@
 [ext_resource type="Resource" uid="uid://beqbygdyks63n" path="res://data/creatures/bitmin.tres" id="2_12dqj"]
 [ext_resource type="Script" uid="uid://bo7max4d5pa81" path="res://scripts/data/wall_data.gd" id="2_wall"]
 [ext_resource type="Resource" uid="uid://b33t5k41e1m5k" path="res://data/creatures/pigasus.tres" id="3_kafpl"]
+[ext_resource type="Script" uid="uid://bq2q8btk5yme5" path="res://scripts/data/item_data.gd" id="4_kilaf"]
+[ext_resource type="Resource" uid="uid://cs3mf4va840eg" path="res://data/items/xray_goggles.tres" id="5_dsrrh"]
 
 [sub_resource type="Resource" id="Wall_01"]
 script = ExtResource("2_wall")
@@ -83,6 +85,9 @@ description = "Carte fixe de test labyrinthique"
 bestiary = Dictionary[ExtResource("1_88ypy"), float]({
 ExtResource("2_12dqj"): 1.0,
 ExtResource("3_kafpl"): 2.0
+})
+items = Dictionary[ExtResource("4_kilaf"), float]({
+ExtResource("5_dsrrh"): 2.0
 })
 grid_size = Vector2i(6, 4)
 walls = Array[ExtResource("2_wall")]([SubResource("Wall_01"), SubResource("Wall_02"), SubResource("Wall_03"), SubResource("Wall_04"), SubResource("Wall_05"), SubResource("Wall_06"), SubResource("Wall_07"), SubResource("Wall_08"), SubResource("Wall_09"), SubResource("Wall_10"), SubResource("Wall_11"), SubResource("Wall_12"), SubResource("Wall_13"), SubResource("Wall_14")])

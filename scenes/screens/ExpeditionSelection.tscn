@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bsqcwkv7wvj72"]
 
 [ext_resource type="Script" uid="uid://cqm5enryaaec2" path="res://scripts/screens/expedition_selection.gd" id="1_pqb5i"]
-[ext_resource type="PackedScene" uid="uid://1f5moc4c6ukx" path="res://scenes/components/ExpeditionCard.tscn" id="2_yuwmu"]
+[ext_resource type="Script" uid="uid://cbfu5mf72qp53" path="res://scripts/data/expedition_data.gd" id="2_tmylm"]
+[ext_resource type="Resource" uid="uid://b7h6cx16kj1vg" path="res://data/expeditions/test_level.tres" id="3_44i8d"]
 [ext_resource type="Resource" uid="uid://b7yjxuc3pehyk" path="res://data/expeditions/test_level_labyrinthe.tres" id="3_y7a6n"]
 
 [node name="ExpeditionSelection" type="Control" unique_id=1418935210]
@@ -12,6 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pqb5i")
+expeditions = Array[ExtResource("2_tmylm")]([ExtResource("3_44i8d"), ExtResource("3_y7a6n"), ExtResource("3_44i8d"), ExtResource("3_44i8d"), ExtResource("3_44i8d"), ExtResource("3_44i8d"), ExtResource("3_44i8d"), ExtResource("3_44i8d"), ExtResource("3_44i8d"), ExtResource("3_44i8d"), ExtResource("3_44i8d")])
 
 [node name="margin" type="MarginContainer" parent="." unique_id=694736277]
 layout_mode = 1
@@ -20,6 +22,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 16
 
 [node name="column" type="VBoxContainer" parent="margin" unique_id=1979220217]
 layout_mode = 2
@@ -32,7 +37,4 @@ horizontal_scroll_mode = 0
 [node name="expeditions" type="VBoxContainer" parent="margin/column/scroll" unique_id=1428613876]
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="ExpeditionCard" parent="margin/column/scroll/expeditions" unique_id=1730175049 instance=ExtResource("2_yuwmu")]
-layout_mode = 2
-data = ExtResource("3_y7a6n")
+theme_override_constants/separation = 16

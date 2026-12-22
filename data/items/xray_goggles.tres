@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cs3mf4va840eg"]
+
+[ext_resource type="Texture2D" uid="uid://mgcbjpxpv1j5" path="res://sprites/items/xray_goggles.png" id="1_4d1xw"]
+[ext_resource type="Script" uid="uid://bq2q8btk5yme5" path="res://scripts/data/item_data.gd" id="1_w7wna"]
+
+[resource]
+script = ExtResource("1_w7wna")
+id = "1"
+display_name = "X-Ray Goggles"
+description = "See through walls thanks to this wonderful item!"
+icon = ExtResource("1_4d1xw")

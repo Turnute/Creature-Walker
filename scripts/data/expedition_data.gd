@@ -11,6 +11,8 @@ extends Resource
 @export_multiline var description: String
 ## Non-negative encounter weights, normalized into probabilities
 @export var bestiary: Dictionary[CreatureData, float]
+## Non-negative item weights, normalized into probabilities
+@export var items: Dictionary[ItemData, float]
 ## Grid dimensions: x = rows, y = columns
 @export var grid_size: Vector2i
 ## Walls separating adjacent grid cells.

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cklqhvcq8lrp" path="res://scripts/components/expedition_card.gd" id="1_yuqte"]
 
 [node name="ExpeditionCard" type="Button" unique_id=1730175049]
-custom_minimum_size = Vector2(0, 160)
+custom_minimum_size = Vector2(0, 120)
 script = ExtResource("1_yuqte")
 
 [node name="background" type="TextureRect" parent="." unique_id=1038281980]
