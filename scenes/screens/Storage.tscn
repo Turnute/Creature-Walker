@@ -1,6 +1,33 @@
 [gd_scene format=3 uid="uid://cpb5jo2agh7j0"]
 
 [ext_resource type="Script" uid="uid://ivksoi7uwhom" path="res://scripts/screens/storage.gd" id="1_0kpao"]
+[ext_resource type="Script" uid="uid://cpd86a77y6ix0" path="res://scripts/data/captured_creature_data.gd" id="2_fmt3g"]
+[ext_resource type="Resource" uid="uid://beqbygdyks63n" path="res://data/creatures/bitmin.tres" id="3_2vasb"]
+[ext_resource type="Resource" uid="uid://b33t5k41e1m5k" path="res://data/creatures/pigasus.tres" id="3_odr0m"]
+[ext_resource type="Resource" uid="uid://dc14hqgppuudo" path="res://data/creatures/lifebulb.tres" id="5_xm4n2"]
+
+[sub_resource type="Resource" id="Resource_7yijk"]
+script = ExtResource("2_fmt3g")
+instance_id = "test_001"
+surname = "Jambon-Beurre"
+species = ExtResource("3_odr0m")
+favorite = true
+mark = 1
+metadata/_custom_type_script = "uid://cpd86a77y6ix0"
+
+[sub_resource type="Resource" id="Resource_7ndhd"]
+script = ExtResource("2_fmt3g")
+instance_id = "test_002"
+surname = "Ténebro"
+species = ExtResource("3_2vasb")
+metadata/_custom_type_script = "uid://cpd86a77y6ix0"
+
+[sub_resource type="Resource" id="Resource_2vasb"]
+script = ExtResource("2_fmt3g")
+instance_id = "test_003"
+surname = ":)"
+species = ExtResource("5_xm4n2")
+metadata/_custom_type_script = "uid://cpd86a77y6ix0"
 
 [node name="Storage" type="Control" unique_id=388426068]
 layout_mode = 3
@@ -10,6 +37,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0kpao")
+_storage = Array[ExtResource("2_fmt3g")]([SubResource("Resource_7yijk"), SubResource("Resource_7ndhd")])
+_team = Array[ExtResource("2_fmt3g")]([SubResource("Resource_2vasb")])
 
 [node name="margin" type="MarginContainer" parent="." unique_id=262857540]
 layout_mode = 1

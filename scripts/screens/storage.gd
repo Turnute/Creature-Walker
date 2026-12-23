@@ -24,7 +24,7 @@ func _fill_container(container: Container, array: Array[CapturedCreatureData], s
 		var slot: CreatureSlot = SLOT_SCENE.instantiate() as CreatureSlot
 		if i < array.size():
 			var data = array[i]
-			slot.data = data
+			slot._data = data
 		container.add_child(slot)
 
 func _on_validate_pressed()-> void:
