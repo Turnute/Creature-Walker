@@ -38,9 +38,9 @@ func _change_companion() -> void:
 	GameState.save_game()
 	_show_companion()
 
-## TEMPORARY: Show the currently selected companion's name, type, and portrait
+## Show the currently selected companion's name, type, and portrait
 func _show_companion() -> void:
-	if GameState.active_team.is_empty():
+	if GameState.active_team.is_empty() or GameState.active_team[GameState.companion_index] == "":
 		_active = null
 		companion_label.text = "No active companion"
 		companion_image.texture = null
