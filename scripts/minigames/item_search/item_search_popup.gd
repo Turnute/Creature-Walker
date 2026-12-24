@@ -6,14 +6,14 @@ signal finished(found: bool)
 
 ## UI Elements
 @onready var _chests: GridContainer = $center/panel/margin/content/chests
-@onready var _message: Label = $center/panel/margin/content/message
+@onready var _message: RichTextLabel = $center/panel/margin/content/message
 @onready var _close_button: Button = $center/panel/margin/content/close_btn
 
 ## Messages to display when a searched chest is empty
 const EMPTY_MESSAGES : Array[String] = [
 	"It's full of... nothing!",
 	"Not even a coin...",
-	"Just an akward silence.",
+	"Just an awkward silence.",
 	"My disappointment is immeasurable."
 ]
 ## Max number of tries
@@ -25,6 +25,8 @@ var _item_index: int = -1
 var _item_found : bool = false
 ## Current number of tries
 var _tries : int = 0
+## Item the player gets on success
+var _item: ItemData
 
 ## Initializes the popup and connects signals.
 func _ready() -> void:
@@ -51,7 +53,9 @@ func _on_chest_pressed(index : int) -> void:
 		_message.text = "You lost!\nThe chests are running away..."
 	
 	var found: bool = index == _item_index
-	chest.open(found)
+	if found:
+		chest.open(_item)
+	else: chest.open()
 	
 	if not found and _tries != MAX_TRIES:
 		_message.text = EMPTY_MESSAGES.pick_random()
@@ -59,8 +63,9 @@ func _on_chest_pressed(index : int) -> void:
 		return
 	if found:
 		_item_found = true
-		_message.text = "You found... something!"
-		
+		_message.text = "You found some [b]%s[/b] [img=32]%s[/img] !" % [_item.display_name, _item.icon.resource_path]
+		GameState.add_item(_item.id)
+	
 	for child in _chests.get_children():
 		var other: Chest = child as Chest
 		other.react("")

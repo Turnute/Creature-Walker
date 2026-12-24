@@ -16,6 +16,9 @@ var watts: int = 0
 ## Index of the selected companion.
 var companion_index: int = 0
 
+## Player inventory
+var inventory: Dictionary[String, int] = {}
+
 ## Captured creatures storage
 var captured_creatures: Dictionary[String, CapturedCreatureData] = {}
 ## Active player team
@@ -48,6 +51,7 @@ func _load_game() -> bool:
 	steps = int(data.get("steps", 0))
 	watts = int(data.get("watts", 0))
 	companion_index = int(data.get("companion_index", 0))
+	# TODO inventory = data.get("inventory", {})
 	
 	captured_creatures.clear()
 	active_team.clear()
@@ -75,6 +79,7 @@ func save_game() -> bool:
 		"steps": steps,
 		"watts": watts,
 		"companion_index": companion_index,
+		"inventory": inventory
 	}
 	var serialized_creatures: Dictionary
 	var serialized_team: Array[String]
@@ -113,3 +118,21 @@ func wipe_data() -> bool:
 func register_creature(creature: CapturedCreatureData) -> void:
 	if creature != null and creature.instance_id != "":
 		captured_creatures.set(creature.instance_id, creature)
+
+## Registers a new item using its ID in the player's inventory
+func add_item(item: String) -> void:
+	if inventory.has(item):
+		inventory[item] += 1
+	inventory.set(item, 1)
+
+## Removes an item using its ID from the player's inventory
+func remove_item(item: String) -> void:
+	if inventory.has(item) and inventory[item] > 0:
+		inventory[item] -= 1
+	push_error("Failed to remove %s item from inventory!", item)
+
+## Returns the quantity of a specific item in the player's inventory
+func get_item_quantity(item: String) -> int:
+	if inventory.has(item):
+		return inventory[item]
+	return 0

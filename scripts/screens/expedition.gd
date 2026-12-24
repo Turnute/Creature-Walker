@@ -307,6 +307,10 @@ func _open_item_popup() -> void:
 	_item_popup.finished.connect(
 		_on_item_popup_finished.bind(_player_position)
 	)
+	
+	var item: ItemData = _draw_random_item()
+	_item_popup._item = item
+	
 	add_child(_item_popup)
 
 ## Resolves the tile and resumes the expedition.
@@ -315,7 +319,26 @@ func _on_item_popup_finished(found: bool, cell: Vector2i) -> void:
 	_item_popup = null
 
 	_refresh_grid()
-	print("Item found: ", found)
+	
+	if found:
+		var item: ItemData = _draw_random_item()
+		print("Item found: ", item.display_name)
 
 	# Resume other interactions on this cell.
 	_on_cell_entered(cell)
+
+## Random item selection
+func _draw_random_item() -> ItemData:
+	var roll: float = randf()
+	var cmpt: float = 0.0
+	var last: ItemData = null
+	
+	for item: ItemData in _items:
+		if _items[item] <= 0.0:
+			continue
+		cmpt =+ _items[item]
+		last = item
+		if roll <= cmpt:
+			return item
+
+	return last

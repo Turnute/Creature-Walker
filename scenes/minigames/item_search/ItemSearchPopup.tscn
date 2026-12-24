@@ -69,12 +69,11 @@ layout_mode = 2
 [node name="chest_5" parent="center/panel/margin/content/chests" unique_id=750468845 instance=ExtResource("2_tk0bn")]
 layout_mode = 2
 
-[node name="message" type="Label" parent="center/panel/margin/content" unique_id=132609883]
-custom_minimum_size = Vector2(300, 0)
+[node name="message" type="RichTextLabel" parent="center/panel/margin/content" unique_id=911821091]
+custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
+bbcode_enabled = true
 text = "Choose a chest."
-vertical_alignment = 1
-autowrap_mode = 3
 
 [node name="close_btn" type="Button" parent="center/panel/margin/content" unique_id=1560107737]
 layout_mode = 2

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://qr72gmeslq4l"]
 
 [ext_resource type="Script" uid="uid://b4a8p3ctvnlwy" path="res://scripts/screens/bag.gd" id="1_ufw1n"]
+[ext_resource type="Script" uid="uid://bq2q8btk5yme5" path="res://scripts/data/item_data.gd" id="2_iscc5"]
+[ext_resource type="Resource" uid="uid://cs3mf4va840eg" path="res://data/items/xray_goggles.tres" id="3_fn116"]
 
 [node name="Bag" type="Control" unique_id=884741390]
 layout_mode = 3
@@ -10,3 +12,31 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ufw1n")
+items = Array[ExtResource("2_iscc5")]([ExtResource("3_fn116"), ExtResource("3_fn116"), ExtResource("3_fn116"), ExtResource("3_fn116")])
+
+[node name="margin" type="MarginContainer" parent="." unique_id=1904369011]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+
+[node name="column" type="VBoxContainer" parent="margin" unique_id=1673722504]
+layout_mode = 2
+
+[node name="title" type="Label" parent="margin/column" unique_id=1094595279]
+layout_mode = 2
+text = "BAG"
+horizontal_alignment = 1
+
+[node name="scroll" type="ScrollContainer" parent="margin/column" unique_id=1586279112]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="items" type="VBoxContainer" parent="margin/column/scroll" unique_id=372655460]
+layout_mode = 2
+size_flags_horizontal = 3

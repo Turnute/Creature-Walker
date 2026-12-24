@@ -2,11 +2,51 @@
 
 [ext_resource type="Script" uid="uid://hys5ylcn73g4" path="res://scripts/components/item_row.gd" id="1_lllwc"]
 
-[node name="ItemRow" type="Control" unique_id=233970354]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ItemRow" type="PanelContainer" unique_id=825481137]
+custom_minimum_size = Vector2(0, 100)
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
 script = ExtResource("1_lllwc")
+
+[node name="margin" type="MarginContainer" parent="." unique_id=1730412705]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="hbox" type="HBoxContainer" parent="margin" unique_id=764486729]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="icon" type="TextureRect" parent="margin/hbox" unique_id=1513919414]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="information" type="VBoxContainer" parent="margin/hbox" unique_id=1592025265]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="name" type="Label" parent="margin/hbox/information" unique_id=590110235]
+layout_mode = 2
+
+[node name="description" type="Label" parent="margin/hbox/information" unique_id=2092319452]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="actions" type="VBoxContainer" parent="margin/hbox" unique_id=809621813]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+
+[node name="quantity" type="Label" parent="margin/hbox/actions" unique_id=1294879267]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="use_btn" type="Button" parent="margin/hbox/actions" unique_id=1457157912]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "USE"

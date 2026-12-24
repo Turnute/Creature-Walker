@@ -5,7 +5,8 @@
 
 [resource]
 script = ExtResource("1_w7wna")
-id = "1"
+id = "item_001"
 display_name = "X-Ray Goggles"
 description = "See through walls thanks to this wonderful item!"
 icon = ExtResource("1_4d1xw")
+categories = Array[int]([3])

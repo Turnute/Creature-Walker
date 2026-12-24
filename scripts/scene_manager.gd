@@ -22,6 +22,8 @@ var swipe_threshold: float = 100.0
 ## Swipe that opened the menu: -1 left, 1 right, 0 none.
 var _last_swipe_direction: int = 0
 
+var previous_scene: PackedScene
+
 ## Initializes the first scene to be displayed.
 func _ready() -> void:
 	_load_scene(companion_scene)
@@ -31,6 +33,7 @@ func _load_scene(scene: PackedScene, data: ExpeditionData = null) -> void:
 	if active_node != null:
 		active_node.queue_free()
 
+	previous_scene = active_scene
 	active_scene = scene
 	active_node = scene.instantiate()
 
@@ -92,9 +95,12 @@ func _handle_swipe(swipe: Vector2) -> void:
 	
 	## From the expedition selection scene
 	if swipe.x != 0 and swipe.y > -10 and swipe.y < 10 and active_scene == expedition_selection_scene:
-		print(str(swipe))
 		_load_scene(game_mode_scene)
 
+		## From the bag scene: go back to wherever we came from
+	if swipe.x != 0 and swipe.y > -10 and swipe.y < 10 and active_scene == bag_scene:
+		_load_scene(previous_scene)
+		return
 
 ## Loads the expedition scene with the provided ExpeditionData. 
 func _load_expedition(data: ExpeditionData):

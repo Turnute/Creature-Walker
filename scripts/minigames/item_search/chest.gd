@@ -5,6 +5,7 @@ extends Button
 
 ## Nodes
 @onready var _visual : TextureRect = $visual
+@onready var _item: TextureRect = $item
 @onready var _animations: AnimationPlayer = $animations
 
 ## Textures
@@ -16,15 +17,16 @@ extends Button
 var opened : bool = false
 
 ## Opens this chest and displays its contents.
-func open(has_item: bool) -> void:
+func open(item: ItemData = null) -> void:
 	if opened:
 		return
 	
 	_animations.stop()
 	opened = true
 	disabled = true
-	if has_item:
+	if item != null:
 		_visual.texture = found_texture
+		_item.texture = item.icon
 	else:
 		_visual.texture = empty_texture
 

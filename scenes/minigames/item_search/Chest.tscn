@@ -80,6 +80,25 @@ texture = ExtResource("4_4n5mg")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="item" type="TextureRect" parent="." unique_id=37750323]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.475
+anchor_top = 0.3625
+anchor_right = 0.475
+anchor_bottom = 0.3625
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
 [node name="animations" type="AnimationPlayer" parent="." unique_id=2094262721]
 root_node = NodePath("../visual")
 libraries/ = SubResource("AnimationLibrary_4p6wi")
